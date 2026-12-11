@@ -1,0 +1,79 @@
+name: Web camera
+
+# Builds the WebAssembly camera and attaches it to the release
+# camera-web-<first 12 characters of the commit>, for applications to download.
+on:
+    push:
+        branches: [main]
+        paths:
+            - rust/camera/**
+            - rust/camera_web/**
+            - Taskfile.yml
+            - .github/workflows/web-camera.yml
+    workflow_dispatch:
+        inputs:
+            ref:
+                description: Branch, tag or full commit SHA to build
+                default: main
+
+permissions:
+    contents: write
+
+jobs:
+    release:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  ref: ${{ inputs.ref || github.sha }}
+                  persist-credentials: false
+
+            - uses: go-task/setup-task@v2
+              with:
+                  version: 3.x
+
+            - name: Install Rust and wasm-bindgen
+              working-directory: rust/camera_web
+              run: |
+                  rustup update stable --no-self-update
+                  rustup default stable
+                  rustup target add wasm32-unknown-unknown
+                  version=$(grep -A1 '^name = "wasm-bindgen"$' Cargo.lock | sed -n 's/^version = "\(.*\)"$/\1/p')
+                  test -n "$version"
+                  cargo install wasm-bindgen-cli --locked --version "$version"
+
+            # `task rust.test` would also build the native renderer and its core.
+            - name: Test the camera crates
+              run: |
+                  cargo test --manifest-path rust/camera/Cargo.toml
+                  cargo test --locked --manifest-path rust/camera_web/Cargo.toml
+
+            - name: Build and package
+              run: |
+                  files="$RUNNER_TEMP/camera"
+                  task web.camera OUTPUT="$files"
+                  cat > "$files/NOTICE.txt" <<EOF
+                  maplibre_camera_web.js and maplibre_camera_web_bg.wasm
+                  Built from rust/camera and rust/camera_web of
+                  $GITHUB_SERVER_URL/$GITHUB_REPOSITORY
+                  at commit $(git rev-parse HEAD)
+                  with $(wasm-bindgen --version).
+                  That repository does not state a licence. The bundle also contains the
+                  wasm-bindgen runtime and the Rust standard library, both MIT OR Apache-2.0.
+                  EOF
+                  tar -czf maplibre-camera-web.tar.gz -C "$files" \
+                      maplibre_camera_web.js maplibre_camera_web_bg.wasm NOTICE.txt
+                  sha256sum maplibre-camera-web.tar.gz > maplibre-camera-web.tar.gz.sha256
+
+            - name: Publish the release
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  commit=$(git rev-parse HEAD)
+                  tag="camera-web-${commit:0:12}"
+                  gh release view "$tag" > /dev/null 2>&1 ||
+                      gh release create "$tag" --target "$commit" --latest=false \
+                          --title "Web camera ${commit:0:12}" \
+                          --notes "WebAssembly camera built from $commit."
+                  gh release upload "$tag" --clobber \
+                      maplibre-camera-web.tar.gz maplibre-camera-web.tar.gz.sha256
