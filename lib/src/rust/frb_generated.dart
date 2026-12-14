@@ -1646,11 +1646,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           dco_decode_box_autoadd_point_2(arr[2]),
         );
       case 12:
+        return UserEvent_SetZoomRange(
+          minZoom: dco_decode_f_64(arr[1]),
+          maxZoom: dco_decode_f_64(arr[2]),
+        );
+      case 13:
         return UserEvent_Rotate(
           dco_decode_f_64(arr[1]),
           dco_decode_box_autoadd_point_2(arr[2]),
         );
-      case 13:
+      case 14:
         return UserEvent_Pitch(dco_decode_f_64(arr[1]));
       default:
         throw Exception("unreachable");
@@ -2209,10 +2214,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         var var_field1 = sse_decode_box_autoadd_point_2(deserializer);
         return UserEvent_ZoomImmediate(var_field0, var_field1);
       case 12:
+        var var_minZoom = sse_decode_f_64(deserializer);
+        var var_maxZoom = sse_decode_f_64(deserializer);
+        return UserEvent_SetZoomRange(
+          minZoom: var_minZoom,
+          maxZoom: var_maxZoom,
+        );
+      case 13:
         var var_field0 = sse_decode_f_64(deserializer);
         var var_field1 = sse_decode_box_autoadd_point_2(deserializer);
         return UserEvent_Rotate(var_field0, var_field1);
-      case 13:
+      case 14:
         var var_field0 = sse_decode_f_64(deserializer);
         return UserEvent_Pitch(var_field0);
       default:
@@ -2752,12 +2764,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         sse_encode_i_32(11, serializer);
         sse_encode_f_64(field0, serializer);
         sse_encode_box_autoadd_point_2(field1, serializer);
-      case UserEvent_Rotate(field0: final field0, field1: final field1):
+      case UserEvent_SetZoomRange(
+        minZoom: final minZoom,
+        maxZoom: final maxZoom,
+      ):
         sse_encode_i_32(12, serializer);
+        sse_encode_f_64(minZoom, serializer);
+        sse_encode_f_64(maxZoom, serializer);
+      case UserEvent_Rotate(field0: final field0, field1: final field1):
+        sse_encode_i_32(13, serializer);
         sse_encode_f_64(field0, serializer);
         sse_encode_box_autoadd_point_2(field1, serializer);
       case UserEvent_Pitch(field0: final field0):
-        sse_encode_i_32(13, serializer);
+        sse_encode_i_32(14, serializer);
         sse_encode_f_64(field0, serializer);
     }
   }

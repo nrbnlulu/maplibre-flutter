@@ -354,6 +354,10 @@ pub enum UserEvent {
     },
     /// Apply a pinch-zoom delta immediately around a point.
     ZoomImmediate(f64, Point2),
+    SetZoomRange {
+        min_zoom: f64,
+        max_zoom: f64,
+    },
     /// Rotate the map by this many degrees clockwise around a screen point.
     Rotate(f64, Point2),
     /// Tilt the map by this many degrees (positive tilts towards the horizon).

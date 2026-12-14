@@ -34,6 +34,8 @@ class MapLibreMapController {
   MapSize _requestedSize;
   MapSize get size => _size;
   final MapInitConfig config;
+  late double _minZoom = config.minZoom;
+  late double _maxZoom = config.maxZoom;
 
   late final LayerController layerController;
 
@@ -258,17 +260,33 @@ class MapLibreMapController {
       bounds,
       padding: padding,
       center: center,
-      minZoom: config.minZoom,
-      maxZoom: (maxZoom ?? config.maxZoom).clamp(
-        config.minZoom,
-        config.maxZoom,
-      ),
+      minZoom: _minZoom,
+      maxZoom: (maxZoom ?? _maxZoom).clamp(_minZoom, _maxZoom),
     );
     if (target == null) return false;
     return moveCamera(
       center: target.center,
       zoom: target.zoom,
       duration: duration,
+    );
+  }
+
+  /// Updates the zoom limits without recreating the map session. An in-range
+  /// camera keeps its current view.
+  Future<void> setZoomRange({
+    required double minZoom,
+    required double maxZoom,
+  }) {
+    if (!minZoom.isFinite || !maxZoom.isFinite || minZoom > maxZoom) {
+      throw ArgumentError('Expected finite, ordered zoom limits');
+    }
+    if (!_running || (minZoom == _minZoom && maxZoom == _maxZoom)) {
+      return Future<void>.value();
+    }
+    _minZoom = minZoom;
+    _maxZoom = maxZoom;
+    return handleEvent(
+      UserEvent.setZoomRange(minZoom: minZoom, maxZoom: maxZoom),
     );
   }
 

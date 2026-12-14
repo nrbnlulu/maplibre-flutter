@@ -177,14 +177,6 @@ impl Camera {
         self.keep_anchor(anchor, px, py, width, height);
     }
 
-    /// Multiplies the map resolution by `factor` (below 1 zooms in) around `(px, py)`.
-    pub fn zoom_by_resolution(&mut self, factor: f64, px: f64, py: f64, width: f64, height: f64) {
-        if !factor.is_finite() || factor <= 0.0 {
-            return;
-        }
-        self.zoom_to(self.zoom - factor.log2(), px, py, width, height);
-    }
-
     /// Rotates by `degrees` clockwise about the ground point under `(px, py)`.
     pub fn rotate_by(&mut self, degrees: f64, px: f64, py: f64, width: f64, height: f64) {
         let anchor = self.projection(width, height).unproject(px, py);
@@ -313,7 +305,7 @@ mod tests {
             let mut camera = oriented(bearing, pitch);
             let (w, h, px, py) = (800.0, 600.0, 650.0, 420.0);
             let before = camera.projection(w, h).unproject(px, py);
-            camera.zoom_by_resolution(0.5, px, py, w, h);
+            camera.zoom_to(camera.zoom + 1.0, px, py, w, h);
             assert!((camera.zoom - 5.0).abs() < 1e-9);
             let after = camera.projection(w, h).unproject(px, py);
             assert!((after.0 - before.0).abs() < 1e-6 && (after.1 - before.1).abs() < 1e-6);
