@@ -600,8 +600,26 @@ impl MapState {
                 if factor.is_finite() && factor > 0.0 {
                     self.stop_native_animation();
                     let (w, h) = self.screen_size();
-                    self.camera
-                        .zoom_by_resolution(factor, point.x, point.y, w, h);
+                    let zoom =
+                        (self.camera.zoom - factor.log2()).clamp(self.min_zoom, self.max_zoom);
+                    self.camera.zoom_to(zoom, point.x, point.y, w, h);
+                    self.apply_camera();
+                }
+            }
+            UserEvent::SetZoomRange { min_zoom, max_zoom } => {
+                if !min_zoom.is_finite() || !max_zoom.is_finite() || min_zoom > max_zoom {
+                    return;
+                }
+                // Dart uses 256px tiles; the native camera uses 512px tiles.
+                self.min_zoom = min_zoom - 1.0;
+                self.max_zoom = max_zoom - 1.0;
+                let clamped = self.camera.zoom.clamp(self.min_zoom, self.max_zoom);
+                let target_outside_range = self
+                    .zoom_target
+                    .is_some_and(|zoom| zoom < self.min_zoom || zoom > self.max_zoom);
+                if clamped != self.camera.zoom || target_outside_range {
+                    self.stop_native_animation();
+                    self.camera.zoom = self.camera.zoom.clamp(self.min_zoom, self.max_zoom);
                     self.apply_camera();
                 }
             }

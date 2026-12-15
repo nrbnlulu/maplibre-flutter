@@ -30,6 +30,8 @@ extension type JsMap._(JSObject _) implements JSObject {
   external void on(String event, JSFunction listener);
   external JsLngLat getCenter();
   external double getZoom();
+  external void setMinZoom(double zoom);
+  external void setMaxZoom(double zoom);
   external double getBearing();
   external double getPitch();
   external void jumpTo(JSObject options);
