@@ -330,13 +330,15 @@ impl MapState {
         textures: Vec<WgpuTexture>,
         shared: Arc<Shared>,
     ) -> anyhow::Result<Self> {
-        let mut builder = ImageRendererBuilder::new()
-            .with_size(non_zero(config.size.width), non_zero(config.size.height));
+        let mut resource_options =
+            ResourceOptions::default().with_maximum_cache_size(200 * 1024 * 1024);
         if let Some(path) = config.cache_path {
-            builder =
-                builder.with_resource_options(ResourceOptions::default().with_cache_path(path));
+            resource_options = resource_options.with_cache_path(path);
         }
-        let mut renderer = builder.build_continuous_renderer();
+        let mut renderer = ImageRendererBuilder::new()
+            .with_size(non_zero(config.size.width), non_zero(config.size.height))
+            .with_resource_options(resource_options)
+            .build_continuous_renderer();
         let gpu = crate::rust_shell::gpu_textures()?;
         let device = gpu
             .device()
