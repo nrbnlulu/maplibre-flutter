@@ -23,7 +23,6 @@ flutter_rs_plugin_maplibre_flutter = { package = "maplibre_flutter", path = "../
 
 [patch.crates-io]
 flutter-plugin-sdk = { path = "../.dart_tool/flutter_rs/sdk/crates/flutter-plugin-sdk" }
-winit-wayland = { path = "../.dart_tool/flutter_rs/sdk/third_party/winit-wayland" }
 
 [profile.flutter-profile]
 inherits = "release"

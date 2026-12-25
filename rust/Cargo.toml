@@ -14,15 +14,12 @@ standalone-frb = []
 maplibre_camera = { path = "camera" }
 flutter_rust_bridge = { git = "https://github.com/fzyzcjy/flutter_rust_bridge", rev = "d6449ef22715c8326b2c382b0c7dd6207b9d1e95" }
 flutter-plugin-sdk = "0.1.0"
-# The SDK re-exports its own wgpu (30.0.0). Depending on the same revision and
-# enabling the `wgsl` feature keeps shader compilation available when the
-# plugin is checked against the crates.io SDK; the Rust shell already enables
-# these features on the shared wgpu instance at application build time.
-wgpu = { git = "https://github.com/gfx-rs/wgpu.git", rev = "014d9e84813a2946febfa4888694c0b70565b2f5", default-features = false, features = ["wgsl", "vulkan"] }
+# Use the same wgpu crate as the shell SDK and MapLibre Native.
+wgpu = { version = "=31.0.1", default-features = false, features = ["wgsl", "vulkan"] }
 
 # MapLibre Native renders on a dedicated thread (the renderer is !Send) directly on
 # the Rust shell's wgpu device. Use the bridge revision with automatic core downloads.
-maplibre_native = { git = "https://github.com/shri-acha/maplibre-native-rs", rev = "3d2e28a63dbf386017a41a882c8d5e4339b0cb30", default-features = false, features = ["wgpu", "json", "geojson", "log"] }
+maplibre_native = { git = "https://github.com/shri-acha/maplibre-native-rs", rev = "1901fb6c5fa246adef4fc382d64a4a1b823d3bf8", default-features = false, features = ["wgpu", "json", "geojson", "log"] }
 
 tokio = { version = "1.0", features = ["full"] }
 futures = "0.3"
@@ -47,9 +44,5 @@ plugin = true
 registrar = "register_application"
 
 [patch.crates-io]
-# In the standalone `cargo check` build the crates.io flutter-plugin-sdk links
-# the registry wgpu 30.0.0. Redirect it to the same revision as the Rust shell
-# so every crate in this plugin shares one wgpu instance.
-wgpu = { git = "https://github.com/gfx-rs/wgpu.git", rev = "014d9e84813a2946febfa4888694c0b70565b2f5" }
 # Local shell checkout that exposes the shared GPU device and queue to plugins.
 flutter-plugin-sdk = { path = "../example/.dart_tool/flutter_rs/sdk/crates/flutter-plugin-sdk" }
