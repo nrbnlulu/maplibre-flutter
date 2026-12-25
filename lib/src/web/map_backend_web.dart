@@ -335,7 +335,7 @@ class _WebSession {
   late final web.ResizeObserver _observer;
   final frames = rx.BehaviorSubject<RenderedMapFrame>();
   MapSize _size;
-  final double _minZoom, _maxZoom;
+  double _minZoom, _maxZoom;
   final String _background;
   BigInt _sequence = BigInt.zero;
   double? _zoomTarget;
@@ -598,6 +598,8 @@ class _WebSession {
             ),
           );
         }
+      case UserEvent_SetZoomRange(:final minZoom, :final maxZoom):
+        _setZoomRange(minZoom, maxZoom);
       case UserEvent_Scroll(:final field0, :final field1):
         final point = field1.screenPointerPosition;
         _requestZoom(
@@ -653,6 +655,31 @@ class _WebSession {
     _zoomTarget = null;
     _destination = null;
     map.stop();
+  }
+
+  void _setZoomRange(double minZoom, double maxZoom) {
+    if (!minZoom.isFinite || !maxZoom.isFinite || minZoom > maxZoom) return;
+
+    // The API uses 256px tiles; MapLibre GL JS uses 512px tiles.
+    final oldMax = _maxZoom;
+    _minZoom = minZoom - 1;
+    _maxZoom = maxZoom - 1;
+    final zoom = map.getZoom();
+    final target = _zoomTarget;
+    if (zoom < _minZoom ||
+        zoom > _maxZoom ||
+        (target != null && (target < _minZoom || target > _maxZoom))) {
+      _stopAnimation();
+    }
+
+    // MapLibre clamps the camera in its setters and rejects inverted ranges.
+    if (_minZoom > oldMax) {
+      map.setMaxZoom(_maxZoom);
+      map.setMinZoom(_minZoom);
+    } else {
+      map.setMinZoom(_minZoom);
+      map.setMaxZoom(_maxZoom);
+    }
   }
 
   /// Eases toward a zoom level around a screen position.

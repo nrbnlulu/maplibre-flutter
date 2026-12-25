@@ -598,7 +598,7 @@ extension UserEventPatterns on UserEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( UserEvent_ButtonPressed value)?  buttonPressed,TResult Function( UserEvent_ButtonReleased value)?  buttonReleased,TResult Function( UserEvent_Click value)?  click,TResult Function( UserEvent_DoubleClick value)?  doubleClick,TResult Function( UserEvent_PointerMoved value)?  pointerMoved,TResult Function( UserEvent_DragStarted value)?  dragStarted,TResult Function( UserEvent_Drag value)?  drag,TResult Function( UserEvent_DragEnded value)?  dragEnded,TResult Function( UserEvent_Scroll value)?  scroll,TResult Function( UserEvent_ZoomAnimated value)?  zoomAnimated,TResult Function( UserEvent_CameraMove value)?  cameraMove,TResult Function( UserEvent_ZoomImmediate value)?  zoomImmediate,TResult Function( UserEvent_Rotate value)?  rotate,TResult Function( UserEvent_Pitch value)?  pitch,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( UserEvent_ButtonPressed value)?  buttonPressed,TResult Function( UserEvent_ButtonReleased value)?  buttonReleased,TResult Function( UserEvent_Click value)?  click,TResult Function( UserEvent_DoubleClick value)?  doubleClick,TResult Function( UserEvent_PointerMoved value)?  pointerMoved,TResult Function( UserEvent_DragStarted value)?  dragStarted,TResult Function( UserEvent_Drag value)?  drag,TResult Function( UserEvent_DragEnded value)?  dragEnded,TResult Function( UserEvent_Scroll value)?  scroll,TResult Function( UserEvent_ZoomAnimated value)?  zoomAnimated,TResult Function( UserEvent_CameraMove value)?  cameraMove,TResult Function( UserEvent_ZoomImmediate value)?  zoomImmediate,TResult Function( UserEvent_SetZoomRange value)?  setZoomRange,TResult Function( UserEvent_Rotate value)?  rotate,TResult Function( UserEvent_Pitch value)?  pitch,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case UserEvent_ButtonPressed() when buttonPressed != null:
@@ -613,7 +613,8 @@ return dragEnded(_that);case UserEvent_Scroll() when scroll != null:
 return scroll(_that);case UserEvent_ZoomAnimated() when zoomAnimated != null:
 return zoomAnimated(_that);case UserEvent_CameraMove() when cameraMove != null:
 return cameraMove(_that);case UserEvent_ZoomImmediate() when zoomImmediate != null:
-return zoomImmediate(_that);case UserEvent_Rotate() when rotate != null:
+return zoomImmediate(_that);case UserEvent_SetZoomRange() when setZoomRange != null:
+return setZoomRange(_that);case UserEvent_Rotate() when rotate != null:
 return rotate(_that);case UserEvent_Pitch() when pitch != null:
 return pitch(_that);case _:
   return orElse();
@@ -633,7 +634,7 @@ return pitch(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( UserEvent_ButtonPressed value)  buttonPressed,required TResult Function( UserEvent_ButtonReleased value)  buttonReleased,required TResult Function( UserEvent_Click value)  click,required TResult Function( UserEvent_DoubleClick value)  doubleClick,required TResult Function( UserEvent_PointerMoved value)  pointerMoved,required TResult Function( UserEvent_DragStarted value)  dragStarted,required TResult Function( UserEvent_Drag value)  drag,required TResult Function( UserEvent_DragEnded value)  dragEnded,required TResult Function( UserEvent_Scroll value)  scroll,required TResult Function( UserEvent_ZoomAnimated value)  zoomAnimated,required TResult Function( UserEvent_CameraMove value)  cameraMove,required TResult Function( UserEvent_ZoomImmediate value)  zoomImmediate,required TResult Function( UserEvent_Rotate value)  rotate,required TResult Function( UserEvent_Pitch value)  pitch,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( UserEvent_ButtonPressed value)  buttonPressed,required TResult Function( UserEvent_ButtonReleased value)  buttonReleased,required TResult Function( UserEvent_Click value)  click,required TResult Function( UserEvent_DoubleClick value)  doubleClick,required TResult Function( UserEvent_PointerMoved value)  pointerMoved,required TResult Function( UserEvent_DragStarted value)  dragStarted,required TResult Function( UserEvent_Drag value)  drag,required TResult Function( UserEvent_DragEnded value)  dragEnded,required TResult Function( UserEvent_Scroll value)  scroll,required TResult Function( UserEvent_ZoomAnimated value)  zoomAnimated,required TResult Function( UserEvent_CameraMove value)  cameraMove,required TResult Function( UserEvent_ZoomImmediate value)  zoomImmediate,required TResult Function( UserEvent_SetZoomRange value)  setZoomRange,required TResult Function( UserEvent_Rotate value)  rotate,required TResult Function( UserEvent_Pitch value)  pitch,}){
 final _that = this;
 switch (_that) {
 case UserEvent_ButtonPressed():
@@ -648,7 +649,8 @@ return dragEnded(_that);case UserEvent_Scroll():
 return scroll(_that);case UserEvent_ZoomAnimated():
 return zoomAnimated(_that);case UserEvent_CameraMove():
 return cameraMove(_that);case UserEvent_ZoomImmediate():
-return zoomImmediate(_that);case UserEvent_Rotate():
+return zoomImmediate(_that);case UserEvent_SetZoomRange():
+return setZoomRange(_that);case UserEvent_Rotate():
 return rotate(_that);case UserEvent_Pitch():
 return pitch(_that);}
 }
@@ -664,7 +666,7 @@ return pitch(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( UserEvent_ButtonPressed value)?  buttonPressed,TResult? Function( UserEvent_ButtonReleased value)?  buttonReleased,TResult? Function( UserEvent_Click value)?  click,TResult? Function( UserEvent_DoubleClick value)?  doubleClick,TResult? Function( UserEvent_PointerMoved value)?  pointerMoved,TResult? Function( UserEvent_DragStarted value)?  dragStarted,TResult? Function( UserEvent_Drag value)?  drag,TResult? Function( UserEvent_DragEnded value)?  dragEnded,TResult? Function( UserEvent_Scroll value)?  scroll,TResult? Function( UserEvent_ZoomAnimated value)?  zoomAnimated,TResult? Function( UserEvent_CameraMove value)?  cameraMove,TResult? Function( UserEvent_ZoomImmediate value)?  zoomImmediate,TResult? Function( UserEvent_Rotate value)?  rotate,TResult? Function( UserEvent_Pitch value)?  pitch,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( UserEvent_ButtonPressed value)?  buttonPressed,TResult? Function( UserEvent_ButtonReleased value)?  buttonReleased,TResult? Function( UserEvent_Click value)?  click,TResult? Function( UserEvent_DoubleClick value)?  doubleClick,TResult? Function( UserEvent_PointerMoved value)?  pointerMoved,TResult? Function( UserEvent_DragStarted value)?  dragStarted,TResult? Function( UserEvent_Drag value)?  drag,TResult? Function( UserEvent_DragEnded value)?  dragEnded,TResult? Function( UserEvent_Scroll value)?  scroll,TResult? Function( UserEvent_ZoomAnimated value)?  zoomAnimated,TResult? Function( UserEvent_CameraMove value)?  cameraMove,TResult? Function( UserEvent_ZoomImmediate value)?  zoomImmediate,TResult? Function( UserEvent_SetZoomRange value)?  setZoomRange,TResult? Function( UserEvent_Rotate value)?  rotate,TResult? Function( UserEvent_Pitch value)?  pitch,}){
 final _that = this;
 switch (_that) {
 case UserEvent_ButtonPressed() when buttonPressed != null:
@@ -679,7 +681,8 @@ return dragEnded(_that);case UserEvent_Scroll() when scroll != null:
 return scroll(_that);case UserEvent_ZoomAnimated() when zoomAnimated != null:
 return zoomAnimated(_that);case UserEvent_CameraMove() when cameraMove != null:
 return cameraMove(_that);case UserEvent_ZoomImmediate() when zoomImmediate != null:
-return zoomImmediate(_that);case UserEvent_Rotate() when rotate != null:
+return zoomImmediate(_that);case UserEvent_SetZoomRange() when setZoomRange != null:
+return setZoomRange(_that);case UserEvent_Rotate() when rotate != null:
 return rotate(_that);case UserEvent_Pitch() when pitch != null:
 return pitch(_that);case _:
   return null;
@@ -698,7 +701,7 @@ return pitch(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( MouseButton field0,  MouseEvent field1)?  buttonPressed,TResult Function( MouseButton field0,  MouseEvent field1)?  buttonReleased,TResult Function( MouseButton field0,  MouseEvent field1)?  click,TResult Function( MouseButton field0,  MouseEvent field1)?  doubleClick,TResult Function( MouseEvent field0)?  pointerMoved,TResult Function( MouseButton field0,  MouseEvent field1)?  dragStarted,TResult Function( MouseButton field0,  Vector2 field1,  MouseEvent field2)?  drag,TResult Function( MouseButton field0,  MouseEvent field1)?  dragEnded,TResult Function( double field0,  MouseEvent field1)?  scroll,TResult Function( double field0,  Point2 field1)?  zoomAnimated,TResult Function( GeoLocation center,  double zoom,  int durationMillis)?  cameraMove,TResult Function( double field0,  Point2 field1)?  zoomImmediate,TResult Function( double field0,  Point2 field1)?  rotate,TResult Function( double field0)?  pitch,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( MouseButton field0,  MouseEvent field1)?  buttonPressed,TResult Function( MouseButton field0,  MouseEvent field1)?  buttonReleased,TResult Function( MouseButton field0,  MouseEvent field1)?  click,TResult Function( MouseButton field0,  MouseEvent field1)?  doubleClick,TResult Function( MouseEvent field0)?  pointerMoved,TResult Function( MouseButton field0,  MouseEvent field1)?  dragStarted,TResult Function( MouseButton field0,  Vector2 field1,  MouseEvent field2)?  drag,TResult Function( MouseButton field0,  MouseEvent field1)?  dragEnded,TResult Function( double field0,  MouseEvent field1)?  scroll,TResult Function( double field0,  Point2 field1)?  zoomAnimated,TResult Function( GeoLocation center,  double zoom,  int durationMillis)?  cameraMove,TResult Function( double field0,  Point2 field1)?  zoomImmediate,TResult Function( double minZoom,  double maxZoom)?  setZoomRange,TResult Function( double field0,  Point2 field1)?  rotate,TResult Function( double field0)?  pitch,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case UserEvent_ButtonPressed() when buttonPressed != null:
 return buttonPressed(_that.field0,_that.field1);case UserEvent_ButtonReleased() when buttonReleased != null:
@@ -712,7 +715,8 @@ return dragEnded(_that.field0,_that.field1);case UserEvent_Scroll() when scroll 
 return scroll(_that.field0,_that.field1);case UserEvent_ZoomAnimated() when zoomAnimated != null:
 return zoomAnimated(_that.field0,_that.field1);case UserEvent_CameraMove() when cameraMove != null:
 return cameraMove(_that.center,_that.zoom,_that.durationMillis);case UserEvent_ZoomImmediate() when zoomImmediate != null:
-return zoomImmediate(_that.field0,_that.field1);case UserEvent_Rotate() when rotate != null:
+return zoomImmediate(_that.field0,_that.field1);case UserEvent_SetZoomRange() when setZoomRange != null:
+return setZoomRange(_that.minZoom,_that.maxZoom);case UserEvent_Rotate() when rotate != null:
 return rotate(_that.field0,_that.field1);case UserEvent_Pitch() when pitch != null:
 return pitch(_that.field0);case _:
   return orElse();
@@ -732,7 +736,7 @@ return pitch(_that.field0);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( MouseButton field0,  MouseEvent field1)  buttonPressed,required TResult Function( MouseButton field0,  MouseEvent field1)  buttonReleased,required TResult Function( MouseButton field0,  MouseEvent field1)  click,required TResult Function( MouseButton field0,  MouseEvent field1)  doubleClick,required TResult Function( MouseEvent field0)  pointerMoved,required TResult Function( MouseButton field0,  MouseEvent field1)  dragStarted,required TResult Function( MouseButton field0,  Vector2 field1,  MouseEvent field2)  drag,required TResult Function( MouseButton field0,  MouseEvent field1)  dragEnded,required TResult Function( double field0,  MouseEvent field1)  scroll,required TResult Function( double field0,  Point2 field1)  zoomAnimated,required TResult Function( GeoLocation center,  double zoom,  int durationMillis)  cameraMove,required TResult Function( double field0,  Point2 field1)  zoomImmediate,required TResult Function( double field0,  Point2 field1)  rotate,required TResult Function( double field0)  pitch,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( MouseButton field0,  MouseEvent field1)  buttonPressed,required TResult Function( MouseButton field0,  MouseEvent field1)  buttonReleased,required TResult Function( MouseButton field0,  MouseEvent field1)  click,required TResult Function( MouseButton field0,  MouseEvent field1)  doubleClick,required TResult Function( MouseEvent field0)  pointerMoved,required TResult Function( MouseButton field0,  MouseEvent field1)  dragStarted,required TResult Function( MouseButton field0,  Vector2 field1,  MouseEvent field2)  drag,required TResult Function( MouseButton field0,  MouseEvent field1)  dragEnded,required TResult Function( double field0,  MouseEvent field1)  scroll,required TResult Function( double field0,  Point2 field1)  zoomAnimated,required TResult Function( GeoLocation center,  double zoom,  int durationMillis)  cameraMove,required TResult Function( double field0,  Point2 field1)  zoomImmediate,required TResult Function( double minZoom,  double maxZoom)  setZoomRange,required TResult Function( double field0,  Point2 field1)  rotate,required TResult Function( double field0)  pitch,}) {final _that = this;
 switch (_that) {
 case UserEvent_ButtonPressed():
 return buttonPressed(_that.field0,_that.field1);case UserEvent_ButtonReleased():
@@ -746,7 +750,8 @@ return dragEnded(_that.field0,_that.field1);case UserEvent_Scroll():
 return scroll(_that.field0,_that.field1);case UserEvent_ZoomAnimated():
 return zoomAnimated(_that.field0,_that.field1);case UserEvent_CameraMove():
 return cameraMove(_that.center,_that.zoom,_that.durationMillis);case UserEvent_ZoomImmediate():
-return zoomImmediate(_that.field0,_that.field1);case UserEvent_Rotate():
+return zoomImmediate(_that.field0,_that.field1);case UserEvent_SetZoomRange():
+return setZoomRange(_that.minZoom,_that.maxZoom);case UserEvent_Rotate():
 return rotate(_that.field0,_that.field1);case UserEvent_Pitch():
 return pitch(_that.field0);}
 }
@@ -762,7 +767,7 @@ return pitch(_that.field0);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( MouseButton field0,  MouseEvent field1)?  buttonPressed,TResult? Function( MouseButton field0,  MouseEvent field1)?  buttonReleased,TResult? Function( MouseButton field0,  MouseEvent field1)?  click,TResult? Function( MouseButton field0,  MouseEvent field1)?  doubleClick,TResult? Function( MouseEvent field0)?  pointerMoved,TResult? Function( MouseButton field0,  MouseEvent field1)?  dragStarted,TResult? Function( MouseButton field0,  Vector2 field1,  MouseEvent field2)?  drag,TResult? Function( MouseButton field0,  MouseEvent field1)?  dragEnded,TResult? Function( double field0,  MouseEvent field1)?  scroll,TResult? Function( double field0,  Point2 field1)?  zoomAnimated,TResult? Function( GeoLocation center,  double zoom,  int durationMillis)?  cameraMove,TResult? Function( double field0,  Point2 field1)?  zoomImmediate,TResult? Function( double field0,  Point2 field1)?  rotate,TResult? Function( double field0)?  pitch,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( MouseButton field0,  MouseEvent field1)?  buttonPressed,TResult? Function( MouseButton field0,  MouseEvent field1)?  buttonReleased,TResult? Function( MouseButton field0,  MouseEvent field1)?  click,TResult? Function( MouseButton field0,  MouseEvent field1)?  doubleClick,TResult? Function( MouseEvent field0)?  pointerMoved,TResult? Function( MouseButton field0,  MouseEvent field1)?  dragStarted,TResult? Function( MouseButton field0,  Vector2 field1,  MouseEvent field2)?  drag,TResult? Function( MouseButton field0,  MouseEvent field1)?  dragEnded,TResult? Function( double field0,  MouseEvent field1)?  scroll,TResult? Function( double field0,  Point2 field1)?  zoomAnimated,TResult? Function( GeoLocation center,  double zoom,  int durationMillis)?  cameraMove,TResult? Function( double field0,  Point2 field1)?  zoomImmediate,TResult? Function( double minZoom,  double maxZoom)?  setZoomRange,TResult? Function( double field0,  Point2 field1)?  rotate,TResult? Function( double field0)?  pitch,}) {final _that = this;
 switch (_that) {
 case UserEvent_ButtonPressed() when buttonPressed != null:
 return buttonPressed(_that.field0,_that.field1);case UserEvent_ButtonReleased() when buttonReleased != null:
@@ -776,7 +781,8 @@ return dragEnded(_that.field0,_that.field1);case UserEvent_Scroll() when scroll 
 return scroll(_that.field0,_that.field1);case UserEvent_ZoomAnimated() when zoomAnimated != null:
 return zoomAnimated(_that.field0,_that.field1);case UserEvent_CameraMove() when cameraMove != null:
 return cameraMove(_that.center,_that.zoom,_that.durationMillis);case UserEvent_ZoomImmediate() when zoomImmediate != null:
-return zoomImmediate(_that.field0,_that.field1);case UserEvent_Rotate() when rotate != null:
+return zoomImmediate(_that.field0,_that.field1);case UserEvent_SetZoomRange() when setZoomRange != null:
+return setZoomRange(_that.minZoom,_that.maxZoom);case UserEvent_Rotate() when rotate != null:
 return rotate(_that.field0,_that.field1);case UserEvent_Pitch() when pitch != null:
 return pitch(_that.field0);case _:
   return null;
@@ -1622,6 +1628,76 @@ class _$UserEvent_ZoomImmediateCopyWithImpl<$Res>
 null == field0 ? _self.field0 : field0 // ignore: cast_nullable_to_non_nullable
 as double,null == field1 ? _self.field1 : field1 // ignore: cast_nullable_to_non_nullable
 as Point2,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class UserEvent_SetZoomRange extends UserEvent {
+  const UserEvent_SetZoomRange({required this.minZoom, required this.maxZoom}): super._();
+
+
+ final  double minZoom;
+ final  double maxZoom;
+
+/// Create a copy of UserEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$UserEvent_SetZoomRangeCopyWith<UserEvent_SetZoomRange> get copyWith => _$UserEvent_SetZoomRangeCopyWithImpl<UserEvent_SetZoomRange>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UserEvent_SetZoomRange&&(identical(other.minZoom, minZoom) || other.minZoom == minZoom)&&(identical(other.maxZoom, maxZoom) || other.maxZoom == maxZoom));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,minZoom,maxZoom);
+}
+
+@override
+String toString() {
+    return 'UserEvent.setZoomRange(minZoom: $minZoom, maxZoom: $maxZoom)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $UserEvent_SetZoomRangeCopyWith<$Res> implements $UserEventCopyWith<$Res> {
+  factory $UserEvent_SetZoomRangeCopyWith(UserEvent_SetZoomRange value, $Res Function(UserEvent_SetZoomRange) _then) = _$UserEvent_SetZoomRangeCopyWithImpl;
+@useResult
+$Res call({
+ double minZoom, double maxZoom
+});
+
+
+
+
+}
+/// @nodoc
+class _$UserEvent_SetZoomRangeCopyWithImpl<$Res>
+    implements $UserEvent_SetZoomRangeCopyWith<$Res> {
+  _$UserEvent_SetZoomRangeCopyWithImpl(this._self, this._then);
+
+  final UserEvent_SetZoomRange _self;
+  final $Res Function(UserEvent_SetZoomRange) _then;
+
+/// Create a copy of UserEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? minZoom = null,Object? maxZoom = null,}) {
+  return _then(UserEvent_SetZoomRange(
+minZoom: null == minZoom ? _self.minZoom : minZoom // ignore: cast_nullable_to_non_nullable
+as double,maxZoom: null == maxZoom ? _self.maxZoom : maxZoom // ignore: cast_nullable_to_non_nullable
+as double,
   ));
 }
 

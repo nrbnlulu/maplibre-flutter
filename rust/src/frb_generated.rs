@@ -1561,11 +1561,19 @@ impl SseDecode for crate::api::dart_types::UserEvent {
                 return crate::api::dart_types::UserEvent::ZoomImmediate(var_field0, var_field1);
             }
             12 => {
+                let mut var_minZoom = <f64>::sse_decode(deserializer);
+                let mut var_maxZoom = <f64>::sse_decode(deserializer);
+                return crate::api::dart_types::UserEvent::SetZoomRange {
+                    min_zoom: var_minZoom,
+                    max_zoom: var_maxZoom,
+                };
+            }
+            13 => {
                 let mut var_field0 = <f64>::sse_decode(deserializer);
                 let mut var_field1 = <crate::api::dart_types::Point2>::sse_decode(deserializer);
                 return crate::api::dart_types::UserEvent::Rotate(var_field0, var_field1);
             }
-            13 => {
+            14 => {
                 let mut var_field0 = <f64>::sse_decode(deserializer);
                 return crate::api::dart_types::UserEvent::Pitch(var_field0);
             }
@@ -2251,14 +2259,20 @@ impl flutter_rust_bridge::IntoDart for crate::api::dart_types::UserEvent {
                 field1.into_into_dart().into_dart(),
             ]
             .into_dart(),
-            crate::api::dart_types::UserEvent::Rotate(field0, field1) => [
+            crate::api::dart_types::UserEvent::SetZoomRange { min_zoom, max_zoom } => [
                 12.into_dart(),
+                min_zoom.into_into_dart().into_dart(),
+                max_zoom.into_into_dart().into_dart(),
+            ]
+            .into_dart(),
+            crate::api::dart_types::UserEvent::Rotate(field0, field1) => [
+                13.into_dart(),
                 field0.into_into_dart().into_dart(),
                 field1.into_into_dart().into_dart(),
             ]
             .into_dart(),
             crate::api::dart_types::UserEvent::Pitch(field0) => {
-                [13.into_dart(), field0.into_into_dart().into_dart()].into_dart()
+                [14.into_dart(), field0.into_into_dart().into_dart()].into_dart()
             }
             _ => {
                 unimplemented!("");
@@ -2749,13 +2763,18 @@ impl SseEncode for crate::api::dart_types::UserEvent {
                 <f64>::sse_encode(field0, serializer);
                 <crate::api::dart_types::Point2>::sse_encode(field1, serializer);
             }
-            crate::api::dart_types::UserEvent::Rotate(field0, field1) => {
+            crate::api::dart_types::UserEvent::SetZoomRange { min_zoom, max_zoom } => {
                 <i32>::sse_encode(12, serializer);
+                <f64>::sse_encode(min_zoom, serializer);
+                <f64>::sse_encode(max_zoom, serializer);
+            }
+            crate::api::dart_types::UserEvent::Rotate(field0, field1) => {
+                <i32>::sse_encode(13, serializer);
                 <f64>::sse_encode(field0, serializer);
                 <crate::api::dart_types::Point2>::sse_encode(field1, serializer);
             }
             crate::api::dart_types::UserEvent::Pitch(field0) => {
-                <i32>::sse_encode(13, serializer);
+                <i32>::sse_encode(14, serializer);
                 <f64>::sse_encode(field0, serializer);
             }
             _ => {
