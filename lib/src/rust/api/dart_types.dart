@@ -668,6 +668,10 @@ sealed class UserEvent with _$UserEvent {
   /// Apply a pinch-zoom delta immediately around a point.
   const factory UserEvent.zoomImmediate(double field0, Point2 field1) =
       UserEvent_ZoomImmediate;
+  const factory UserEvent.setZoomRange({
+    required double minZoom,
+    required double maxZoom,
+  }) = UserEvent_SetZoomRange;
 
   /// Rotate the map by this many degrees clockwise around a screen point.
   const factory UserEvent.rotate(double field0, Point2 field1) =
